@@ -31,7 +31,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t enterprise-platform:${{ github.sha }} .
+          docker build --pull --no-cache -t enterprise-platform:${{ github.sha }} .
 
       - name: Verify Docker image
         run: |

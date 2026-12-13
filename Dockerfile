@@ -12,11 +12,12 @@ RUN apt-get update && apt-get upgrade -y \
 
 COPY requirements.txt .
 
-RUN pip install --no-cache-dir --upgrade pip setuptools \
-    && pip install --no-cache-dir -r requirements.txt
-
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" \
+    && if [ -f /usr/local/lib/python3.13/site-packages/pip/_vendor/bom.cdx.json ]; then rm /usr/local/lib/python3.13/site-packages/pip/_vendor/bom.cdx.json; fi
 COPY . .
 
 EXPOSE 5000
+
 
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
