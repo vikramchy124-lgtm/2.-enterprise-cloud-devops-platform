@@ -32,6 +32,9 @@ jobs:
       - name: Build Docker image
         run: |
           docker build -t enterprise-platform:${{ github.sha }} .
+                - name: Verify Docker image
+        run: |
+          docker image inspect enterprise-platform:${{ github.sha }}
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@v0.36.0
         with:
