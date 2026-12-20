@@ -1,5 +1,4 @@
-@'
-name: Enterprise Platform CI
+﻿name: Enterprise Platform CI
 
 on:
   push:
@@ -48,4 +47,3 @@ jobs:
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
-'@ | Set-Content -Path .\.github\workflows\ci.yml -Encoding utf8
